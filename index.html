@@ -103,9 +103,9 @@ function wheel(){
  if(!sm())Object.entries(BAND).forEach(([k,a0s])=>{for(let j=0;j<30;j++){const a0=a0s+j*3,x=(a0+1.5-(a0s+45))/45,al=Math.pow(Math.cos(Math.PI/2*x),2);if(al<.02)continue;o+=`<path d="${arc(3.25,3.53,a0-.05,a0+3.05)}" fill="${BC[k]}" fill-opacity="${al.toFixed(3)}"/>`}
   const[mx,my]=pol(3.39,a0s+45);o+=`<circle cx="${mx}" cy="${my}" r="0.27" fill="#fff" stroke="${BC[k]}" stroke-width="0.04"/><image href="${SEASON_IMG[k]}" x="${mx-.15}" y="${my-.15}" width=".3" height=".3"/>`});
  for(let i=0;i<12;i++){const a=mid(i),c=cellC(i),has=EV[i]?', '+EV[i].length+' event'+(EV[i].length>1?'s':''):'';
-  o+=`<g class="blk" data-m="${i}" role="button" tabindex="-1" aria-label="${MONTHS[i]}${has}"><path d="${arc(R_IN,R_OUT,270+30*i,300+30*i)}" fill="${c}" stroke="${CREAM}" stroke-width="0.028"/></g>`;
+  o+=`<g class="blk" data-m="${i}" role="button" tabindex="-1" aria-label="${MONTHS[i]}${has}"><path d="${arc(R_IN,R_OUT,270+30*i,300+30*i)}" fill="${c}" stroke="${CREAM}" stroke-width="${sm()?0.07:0.028}"/></g>`;
   const flip=Math.cos(rad(a))<-1e-6,[lx,ly]=pol(R_TXT,a);
-  const on=sel.m==i,bw=0.078*MONTHS[i].length+0.02,kk=on?Math.min(1.45,(0.9-0.04)/bw):(sm()?Math.min(1.12,0.72/bw):1),pw=bw*kk+0.12;
+  const on=sel.m==i,bw=0.078*MONTHS[i].length+0.02,kk=on?Math.max(1,Math.min(1.45,0.72/bw)):(sm()?Math.min(1.12,0.72/bw):1),pw=bw*kk+0.12;
   o+=`<g transform="translate(${lx} ${ly}) rotate(${a+(flip?180:0)})" style="pointer-events:none">${(on?[-1,0,1]:[0]).map(q=>`<text x="${q*0.007}" text-anchor="middle" dominant-baseline="central" font-size="${0.1667*kk}" font-weight="700" fill="${c}">${MONTHS[i]}</text>`).join('')}</g>`;
   const hw=(0.078*MONTHS[i].length+0.02)/2+0.05;
   (sel.m==i||sm()?[]:[[R_HUB-.02,R_TXT-hw],[R_TXT+hw,R_IN+.02]]).forEach(([r0,r1])=>{const[p0,p1]=[pol(r0,a),pol(r1,a)];o+=`<line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="${c}" stroke-width="0.045" style="pointer-events:none"/>`})}
