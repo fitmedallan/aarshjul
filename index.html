@@ -6,7 +6,7 @@
 <style>
 :root{--navy:#253746;--org:#B85E41;--cream:#F8F3EF;--gold:#F2B31F;--grey:#5B6B79;--line:#E1E6EA}
 *{box-sizing:border-box}
-html{scrollbar-gutter:stable;overflow-y:scroll;overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html{overflow-x:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--navy);font-family:Calibri,Carlito,Lato,sans-serif}
 h1,h2{font-family:Cambria,Caladea,Georgia,serif;margin:0}
 .wrap{max-width:1560px;margin:0 auto;padding:28px 40px 40px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
@@ -130,4 +130,4 @@ document.getElementById('wheel').addEventListener('click',ev=>{const d=ev.target
 document.getElementById('wheel').addEventListener('keydown',ev=>{if((ev.key=='Enter'||ev.key==' ')&&ev.target.closest('.dot')){ev.preventDefault();const d=ev.target.closest('.dot');pick(d.dataset.m,d.dataset.k);const n=document.querySelector(`.dot[data-m="${d.dataset.m}"][data-k="${d.dataset.k}"]`);n&&n.focus()}});
 document.getElementById('card').addEventListener('click',ev=>{const b=ev.target.closest('.tabs button');if(b)pick(sel.m,b.dataset.k)});
 wheel();card();
-</script></body></html>
+</script><script>(function(){function h(){var d=document.documentElement,b=document.body;var H=Math.max(b.scrollHeight,b.offsetHeight);parent.postMessage({fmaAarshjul:H},"*")}addEventListener("load",h);addEventListener("resize",h);if(window.ResizeObserver)new ResizeObserver(h).observe(document.body);setInterval(h,700)})();</script></body></html>
