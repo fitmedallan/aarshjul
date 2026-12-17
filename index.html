@@ -100,7 +100,7 @@ function vurl(s){if(!s||s.slice(0,5)!=='data:')return s;if(_vb[s])return _vb[s];
 function wheel(){
  let o='';
  // sæsonbuer med fading
- Object.entries(BAND).forEach(([k,a0s])=>{for(let j=0;j<30;j++){const a0=a0s+j*3,x=(a0+1.5-(a0s+45))/45,al=Math.pow(Math.cos(Math.PI/2*x),2);if(al<.02)continue;o+=`<path d="${arc(3.25,3.53,a0-.05,a0+3.05)}" fill="${BC[k]}" fill-opacity="${al.toFixed(3)}"/>`}
+ if(!sm())Object.entries(BAND).forEach(([k,a0s])=>{for(let j=0;j<30;j++){const a0=a0s+j*3,x=(a0+1.5-(a0s+45))/45,al=Math.pow(Math.cos(Math.PI/2*x),2);if(al<.02)continue;o+=`<path d="${arc(3.25,3.53,a0-.05,a0+3.05)}" fill="${BC[k]}" fill-opacity="${al.toFixed(3)}"/>`}
   const[mx,my]=pol(3.39,a0s+45);o+=`<circle cx="${mx}" cy="${my}" r="0.27" fill="#fff" stroke="${BC[k]}" stroke-width="0.04"/><image href="${SEASON_IMG[k]}" x="${mx-.15}" y="${my-.15}" width=".3" height=".3"/>`});
  for(let i=0;i<12;i++){const a=mid(i),c=cellC(i),has=EV[i]?', '+EV[i].length+' event'+(EV[i].length>1?'s':''):'';
   o+=`<g class="blk" data-m="${i}" role="button" tabindex="-1" aria-label="${MONTHS[i]}${has}"><path d="${arc(R_IN,R_OUT,270+30*i,300+30*i)}" fill="${c}" stroke="${CREAM}" stroke-width="0.028"/></g>`;
@@ -113,7 +113,7 @@ function wheel(){
  // prikker
  Object.entries(EV).forEach(([m,list])=>{list.forEach((e,k)=>{const[x,y]=dotPos(+m,k,list.length),on=sel.m==m&&sel.k==k;
   o+=`<g class="dot" data-m="${m}" data-k="${k}" tabindex="0" role="button" aria-label="${e.title}, ${e.when}"><circle class="hit" cx="${x}" cy="${y}" r="${sm()?0.25:0.17}" fill="${on?GOLD:'transparent'}" fill-opacity="${on?.28:0}" stroke="${on?GOLD:'none'}" stroke-width="0.035"/><circle cx="${x}" cy="${y}" r="${sm()?0.115:0.075}" fill="${dotC(+m)}" stroke="${CREAM}" stroke-width="0.012"/></g>`})});
- document.getElementById('wheel').innerHTML=o}
+ {const w=document.getElementById('wheel');w.setAttribute('viewBox',sm()?'-3.0 -3.0 6.0 6.0':'-3.72 -3.72 7.44 7.44');w.innerHTML=o}}
 MQ.addEventListener&&MQ.addEventListener("change",()=>{try{wheel()}catch(e){}});
 function card(){
  const c=document.getElementById('card'),list=EV[sel.m];
