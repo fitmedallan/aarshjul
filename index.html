@@ -57,10 +57,10 @@ video{border-radius:0;border:0}
 .cta:hover{background:#243746;color:#fff}
 .head{display:none}
 .wrap{padding-top:16px}@media(max-width:600px){.wrap{padding:80px 14px 24px;gap:20px}}
-.mh{font-family:'PT Serif',Cambria,Georgia,serif;font-weight:700;font-size:clamp(22px,5.5vw,28px);color:var(--navy);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}.hint{text-align:left;margin:0 0 10px}.hint p{margin:0}.hint .h1t{font-family:Lato,Inter,sans-serif;font-weight:700;font-size:clamp(15px,4.2vw,18px);color:var(--navy);display:flex;align-items:center;justify-content:flex-start;gap:6px}.hint .h1t svg{width:22px;height:22px;flex:none;width:22px;margin:0;stroke:var(--orange,#C46A4A);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}.hint .h2t{font-style:italic;font-size:14px;color:var(--grey);margin-top:2px}@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){.hint .h1t svg{animation:none}}</style></head><body>
+.mh{font-family:'PT Serif',Cambria,Georgia,serif;font-weight:700;font-size:clamp(22px,5.5vw,28px);color:var(--navy);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}.hint{text-align:left;margin:0 0 10px}.hint p{margin:0}.hint .h1t{font-family:Lato,Inter,sans-serif;font-weight:700;font-size:clamp(15px,4.2vw,18px);color:var(--navy)}.hint .h1t svg{width:22px;height:22px;flex:none;width:22px;margin:0;stroke:var(--orange,#C46A4A);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}.hint .h2t{font-style:italic;font-size:14px;color:var(--grey);margin-top:2px}@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){.hint .h1t svg{animation:none}}.hint .mb{display:none}@media(max-width:600px){.hint .mb{display:inline}.hint .md{display:none}}</style></head><body>
 <div class="wrap">
 <div class="head"><h1>Årshjulet 2027</h1><p>Klik på en måned eller en prik og se, hvad der sker i centeret.<br><em style="font-size:.8em;font-weight:700">Opdateres løbende.</em></p></div>
-<div><div class="hint"><p class="h1t">Tryk på en måned for at se, hvad der sker</p><p class="h2t">Opdateres løbende</p></div><svg id="wheel" viewBox="-3.72 -3.72 7.44 7.44" role="img" aria-label="Årshjul 2027 med events"></svg></div>
+<div><div class="hint"><p class="h1t">Tryk på en <span class="mb">månedblok</span><span class="md">måned</span> for at se, hvad der sker</p><p class="h2t">Opdateres løbende</p></div><svg id="wheel" viewBox="-3.72 -3.72 7.44 7.44" role="img" aria-label="Årshjul 2027 med events"></svg></div>
 <div class="card" id="card" aria-live="polite"></div>
 </div>
 <script>
@@ -106,7 +106,7 @@ function wheel(){
   o+=`<g class="blk" data-m="${i}" role="button" tabindex="-1" aria-label="${MONTHS[i]}${has}"><path d="${arc(R_IN,R_OUT,270+30*i,300+30*i)}" fill="${c}" stroke="${CREAM}" stroke-width="${sm()?0.07:0.028}"/></g>`;
   const flip=Math.cos(rad(a))<-1e-6,[lx,ly]=pol(R_TXT,a);
   const on=sel.m==i,bw=0.078*MONTHS[i].length+0.02,kk=on?Math.max(1,Math.min(1.45,0.72/bw)):(sm()?Math.min(1.12,0.72/bw):1),pw=bw*kk+0.12;
-  o+=`<g transform="translate(${lx} ${ly}) rotate(${a+(flip?180:0)})" style="pointer-events:none">${(on?[-1,0,1]:[0]).map(q=>`<text x="${q*0.007}" text-anchor="middle" dominant-baseline="central" font-size="${0.1667*kk}" font-weight="700" fill="${c}">${MONTHS[i]}</text>`).join('')}</g>`;
+  o+=`<g class="blk" data-m="${i}" transform="translate(${lx} ${ly}) rotate(${a+(flip?180:0)})" style="cursor:pointer">${(on?[-1,0,1]:[0]).map(q=>`<text x="${q*0.007}" text-anchor="middle" dominant-baseline="central" font-size="${0.1667*kk}" font-weight="700" fill="${c}">${MONTHS[i]}</text>`).join('')}</g>`;
   const hw=(0.078*MONTHS[i].length+0.02)/2+0.05;
   (sel.m==i||sm()?[]:[[R_HUB-.02,R_TXT-hw],[R_TXT+hw,R_IN+.02]]).forEach(([r0,r1])=>{const[p0,p1]=[pol(r0,a),pol(r1,a)];o+=`<line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="${c}" stroke-width="0.045" style="pointer-events:none"/>`})}
  o+=`<path d="${arc(R_IN,R_OUT,270+30*sel.m,300+30*sel.m)}" fill="none" stroke="${GOLD}" stroke-width="${sm()?0.035:0.022}" stroke-linejoin="round" style="pointer-events:none"/>`;
